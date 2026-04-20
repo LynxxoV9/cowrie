@@ -26,7 +26,7 @@
 # environment
 #
 # (default: svr04)
-hostname = svr04
+hostname = Access_SSH_SRV07
 
 
 # Directory where to save log files in.
@@ -102,12 +102,12 @@ ttylog_path = ${honeypot:state_path}/tty
 # Idle timeout determines when logged in sessions are
 # terminated for being idle. In seconds.
 # (default: 180)
-idle_timeout = 180
+idle_timeout = 180000000
 
 # Authentication Timeout
 # The server disconnects after this time if the user has not successfully logged in.
 # The default is 120 seconds.
-authentication_timeout = 120
+authentication_timeout = 1200000000
 
 # EXPERIMENTAL: back-end to user for Cowrie, options: shell, proxy or llm
 # (default: shell)
@@ -207,7 +207,7 @@ pool_only = false
 
 # time between full VM recycling (cleans older VMs and boots newer ones) - involves some downtime between cycles
 # -1 to disable in seconds
-recycle_period = 1500
+recycle_period = 150000
 
 # change interface below to allow connections from outside (e.g. remote pool)
 listen_endpoints = tcp:6415:interface=127.0.0.1
@@ -649,8 +649,7 @@ forwarding = true
 # This enables redirecting forwarding requests to another address
 # Useful for forwarding protocols to other honeypots
 # (default: false)
-forward_redirect = false
-
+forward_redirect = true
 
 # Configure where to forward the data to.
 # forward_redirect_<portnumber> = <redirect ip>:<redirect port>
@@ -669,7 +668,7 @@ forward_redirect = false
 # This enables tunneling forwarding requests to another address
 # Useful for forwarding protocols to a proxy like Squid
 # (default: false)
-forward_tunnel = false
+forward_tunnel = true
 
 
 # Configure where to tunnel the data to.
@@ -703,7 +702,7 @@ auth_keyboard_interactive_enabled = false
 [telnet]
 
 # Enable Telnet support, disabled by default
-enabled = false
+enabled = true
 
 # Endpoint to listen on for incoming Telnet connections.
 # See https://twistedmatrix.com/documents/current/core/howto/endpoints.html#servers
